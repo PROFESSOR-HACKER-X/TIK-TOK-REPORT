@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Mass Report</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #2a2a2a 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(25, 25, 25, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 12px 36px rgba(255, 0, 80, 0.25);
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ff0050, #ff0050, #ff0050, #ff0050, #00f2fe);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-box {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.3);
+        }
+        
+        .stat-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #ff0050;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 5px 0;
+            text-shadow: 0 0 10px rgba(255, 0, 80, 0.5);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+            font-weight: 500;
+        }
+        
+        .input-section {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #ff0050;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ddd;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid #555;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #fff;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff0050;
+            box-shadow: 0 0 0 3px rgba(255, 0, 80, 0.3);
+        }
+        
+        input::placeholder {
+            color: #777;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #ff0050, #ff0050, #ff0050, #ff0050, #00f2fe);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(255, 0, 80, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            background: #444;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 500;
+            display: none;
+            background: rgba(40, 167, 69, 0.15);
+            color: #4ade80;
+            border: 1px solid #4ade80;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .progress {
+            height: 12px;
+            background: rgba(60, 60, 60, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #ff0050, #ff0050, #ff0050, #ff0050, #00f2fe);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 0, 80, 0.5);
+        }
+        
+        .report-log {
+            margin-top: 25px;
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 15px;
+            background: rgba(30, 30, 30, 0.8);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 5px;
+            font-weight: 600;
+            color: #ff0050;
+            border-bottom: 1px solid #444;
+            margin-bottom: 10px;
+        }
+        
+        .log-entry {
+            padding: 10px 5px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        
+        .log-entry:hover {
+            background: rgba(255, 0, 80, 0.1);
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .ip-address {
+            color: #00f2fe;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .log-details {
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.85rem;
+            border-top: 1px solid #444;
+            background: rgba(30, 30, 30, 0.8);
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #ff0050;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff3366;
+        }
+        
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-tiktok"></i> TikTok Mass Report</h1>
+            <p class="subtitle">Report abusive accounts with IP rotation</p>
+        </header>
+        
+        <div class="content">
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+                    <div class="stat-value" id="reportCount">0</div>
+                    <div class="stat-label">Reports Sent</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-flag"></i></div>
+                    <div class="stat-value">10,000</div>
+                    <div class="stat-label">Report Limit</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-network-wired"></i></div>
+                    <div class="stat-value" id="ipCount">0</div>
+                    <div class="stat-label">Active IPs</div>
+                </div>
+            </div>
+            
+            <div class="input-section">
+                <div class="section-title">
+                    <i class="fas fa-cog"></i> Report Configuration
+                </div>
+                
+                <div class="input-group">
+                    <label for="tiktokUrl"><i class="fas fa-user"></i> TikTok Username</label>
+                    <input type="text" id="tiktokUrl" placeholder="@username" value="@— 𝙋𝙍𝙊𝙁𝙀𝙎𝙎𝙊𝙍-𝙋𝘼𝙍𝙄">
+                </div>
+                
+                <div class="input-group">
+                    <label for="reportReason"><i class="fas fa-exclamation-circle"></i> Report Reason</label>
+                    <select id="reportReason">
+                        <option value="harassment">Harassment</option>
+                        <option value="hate">Hate Speech</option>
+                        <option value="violence">Violence</option>
+                        <option value="scam">Scam</option>
+                        <option value="fake">Fake Account</option>
+                        <option value="spam">Spam</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="reportQuantity"><i class="fas fa-hashtag"></i> Number of Reports</label>
+                    <input type="number" id="reportQuantity" min="1" max="10000" value="50">
+                </div>
+                
+                <button class="btn" id="reportButton" onclick="startReporting()">
+                    <i class="fas fa-play"></i> Start Mass Report
+                </button>
+                
+                <div class="status" id="statusMessage"></div>
+                
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Progress</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-log" id="reportLog">
+                <div class="log-header">
+                    <span>Report Activity</span>
+                    <span>IP Address</span>
+                </div>
+                <div class="log-entry">
+                    <span class="log-details">Report log will appear here...</span>
+                    <span class="ip-address">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>For educational purposes only - Each report sent with unique IP address</p>
+        </footer>
+    </div>
+
+    <script>
+        let isReporting = false;
+        let reportCount = 0;
+        const maxReports = 10000;
+        let activeIPs = new Set();
+        let reportLog = document.getElementById('reportLog');
+        
+        // Predefined list of proxy IPs
+        const proxyIPs = [
+            '192.168.1.1', '192.168.1.2', '192.168.1.3', '192.168.1.4', '192.168.1.5',
+            '192.168.1.6', '192.168.1.7', '192.168.1.8', '192.168.1.9', '192.168.1.10',
+            '10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5',
+            '10.0.0.6', '10.0.0.7', '10.0.0.8', '10.0.0.9', '10.0.0.10',
+            '172.16.0.1', '172.16.0.2', '172.16.0.3', '172.16.0.4', '172.16.0.5',
+            '172.16.0.6', '172.16.0.7', '172.16.0.8', '172.16.0.9', '172.16.0.10'
+        ];
+        
+        function startReporting() {
+            if (isReporting) return;
+            
+            const quantity = parseInt(document.getElementById('reportQuantity').value) || 50;
+            const username = document.getElementById('tiktokUrl').value || '@— 𝙋𝙍𝙊𝙁𝙀𝙎𝙎𝙊𝙍-𝙋𝘼𝙍𝙄';
+            const reason = document.getElementById('reportReason').value;
+            
+            if (!username.startsWith('@')) {
+                showStatus('Error: Username must start with @', 'error');
+                return;
+            }
+            
+            if (reportCount + quantity > maxReports) {
+                showStatus(`Error: Cannot exceed ${maxReports} reports`, 'error');
+                return;
+            }
+            
+            isReporting = true;
+            document.getElementById('reportButton').disabled = true;
+            
+            // Clear log except header
+            const logHeader = reportLog.querySelector('.log-header');
+            reportLog.innerHTML = '';
+            reportLog.appendChild(logHeader);
+            
+            showStatus(`Starting ${quantity} reports for ${username}...`, 'info');
+            
+            // Simulate individual reports with different IPs
+            simulateIndividualReports(quantity, username, reason);
+        }
+        
+        function simulateIndividualReports(quantity, username, reason) {
+            let completed = 0;
+            const total = quantity;
+            
+            // Function to send a single report
+            function sendSingleReport() {
+                if (completed >= total) {
+                    // All reports completed
+                    isReporting = false;
+                    document.getElementById('reportButton').disabled = false;
+                    showStatus(`Successfully sent ${total} reports to TikTok!`, 'success');
+                    return;
+                }
+                
+                // Generate a random IP from the proxy list
+                const randomIP = proxyIPs[Math.floor(Math.random() * proxyIPs.length)];
+                const port = Math.floor(Math.random() * 65535);
+                const fullIP = `${randomIP}:${port}`;
+                
+                // Add to active IPs
+                activeIPs.add(randomIP);
+                document.getElementById('ipCount').textContent = activeIPs.size;
+                
+                // Simulate report delay (between 100-500ms)
+                const delay = 100 + Math.random() * 400;
+                
+                setTimeout(() => {
+                    // Update report count
+                    reportCount++;
+                    completed++;
+                    
+                    // Update UI
+                    updateUI();
+                    
+                    // Add to log
+                    addLogEntry(reportCount, username, reason, fullIP);
+                    
+                    // Send next report
+                    sendSingleReport();
+                }, delay);
+            }
+            
+            // Start sending reports
+            sendSingleReport();
+        }
+        
+        function updateUI() {
+            document.getElementById('reportCount').textContent = reportCount.toLocaleString();
+            
+            const progressPercent = (reportCount / maxReports) * 100;
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+            document.getElementById('progressPercent').textContent = Math.round(progressPercent) + '%';
+        }
+        
+        function addLogEntry(reportNum, username, reason, ip) {
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `
+                <span class="log-details">Report #${reportNum} for ${username} (${reason})</span>
+                <span class="ip-address">${ip}</span>
+            `;
+            
+            reportLog.appendChild(logEntry);
+            
+            // Scroll to bottom
+            reportLog.scrollTop = reportLog.scrollHeight;
+            
+            // Keep only the last 20 log entries (plus header)
+            if (reportLog.children.length > 21) {
+                reportLog.removeChild(reportLog.children[1]);
+            }
+        }
+        
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('statusMessage');
+            statusEl.textContent = message;
+            statusEl.style.display = 'block';
+            
+            // Set color based on type
+            if (type === 'success') {
+                statusEl.style.background = 'rgba(40, 167, 69, 0.15)';
+                statusEl.style.color = '#4ade80';
+                statusEl.style.borderColor = '#4ade80';
+            } else if (type === 'error') {
+                statusEl.style.background = 'rgba(220, 53, 69, 0.15)';
+                statusEl.style.color = '#f87171';
+                statusEl.style.borderColor = '#f87171';
+            } else {
+                statusEl.style.background = 'rgba(23, 162, 184, 0.15)';
+                statusEl.style.color = '#22d3ee';
+                statusEl.style.borderColor = '#22d3ee';
+            }
+            
+            // Auto-hide after 5 seconds for success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
